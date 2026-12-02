@@ -116,7 +116,7 @@ describe('Sorta 모바일', () => {
     const files = await core.pendingMobileEdits()
     expect(files).toEqual([file])
     const r = await core.runMobileEdits(files).done
-    expect(r).toEqual({ files: 1, applied: 3, skipped: 1 })
+    expect(r).toEqual({ files: 1, applied: 3, skipped: 1, learn: [] })
     expect(existsSync(file)).toBe(false)
 
     const o = byName(core, 'open.png')

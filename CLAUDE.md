@@ -220,6 +220,7 @@ settings      (key, value_json)
 - 오른쪽: **탐색기 아이콘 보기 같은 썸네일 격자** (크기 소/중/대). 한 장씩 넘기는 뷰어가 아니라 한 화면에 여러 장.
 - 썸네일 클릭 → 크게 보기 (좌우 화살표 이동, 닫으면 격자로 복귀).
 - 필터: 게임 / 소속 / 캐릭터 / 등급 / 상태, 이름·별칭 검색.
+- **폴더 분류** (2026-11-23, 분류 · 그룹 옆 [폴더: 전체 ▾]): 원본 폴더 + 정리 폴더마다 체크(그림 수), 어디에도 없는 그림이 있으면 [그 밖의 폴더]. 그림은 경로가 들어 있는 가장 깊은 폴더에 속함. 체크 해제한 폴더를 설정 `libFolders`에 기억, `core/library.ts folderClause`가 SQL 조건으로(트리 개수에도 반영).
 - 다중 선택(드래그·Shift·Ctrl) 후 캐릭터·등급 일괄 변경.
 - 설정 › 폴더의 정리 폴더 아래 [라이브러리 갱신] (`core/refresh.ts`): 가져오기(새 그림 · 원본 폴더 안에서 옮긴 파일은 sha256으로 따라감 → 분류) 뒤, 파일이 없어진 그림을 라이브러리에서 뺀다(행 · 썸네일, 되돌리기 없음). 정리 폴더 안에서 옮긴 파일은 모르는 파일의 sha256으로 먼저 다시 연결. 등록 폴더가 없거나 드라이브 · NAS가 연결되지 않았으면 그 그림은 남긴다.
 
@@ -310,3 +311,9 @@ settings      (key, value_json)
 - 각 Phase 시작 시 작업 계획을 먼저 제시하고 사용자 확인을 받는다.
 - 각 Phase 종료 시 vitest와 타입 체크(`tsc --noEmit`)를 통과시킨다.
 - DB 스키마 변경은 항상 마이그레이션 스크립트로 한다.
+
+
+## Sorta 모바일 edits v2 (2026-11-29)
+`shared/mobile.ts` MOBILE_VERSION 2 adds aliases · moveChar · merge · moveAff · names (한글 이름 from the
+phone) · learn (학습 예약). `core/mobile.ts` applies them through manage / org / koNames; learn tags come back
+in `MobileResult.learn` and host `mobileCheck` runs `resolveTags` → `learnJob` (same as the 학습 screen).
